@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager with a Simulated Server</title>
+  <meta name="description" content="A task manager that saves its data on a simulated server built with Promises and setTimeout.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="app">
+
+    <!-- STEP 1: the UI for the tasks -->
+    <h1>Task Manager</h1>
+    <p class="subtitle">Your tasks are saved on a simulated server. Every request takes a moment.</p>
+
+    <!-- Form to create a task -->
+    <form id="task-form" class="task-form" novalidate>
+      <label for="title-input" class="visually-hidden">New task</label>
+      <input type="text" id="title-input" placeholder="What needs to be done?" maxlength="100" autocomplete="off">
+      <button type="submit" id="add-btn">Add</button>
+    </form>
+
+    <!-- Messages (screen readers read them aloud) -->
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+
+    <!-- The list of tasks -->
+    <section aria-labelledby="tasks-title">
+      <div class="list-header">
+        <h2 id="tasks-title">Tasks</h2>
+        <span id="count" class="count"></span>
+      </div>
+
+      <p id="loading" class="note">Loading tasks from the server...</p>
+
+      <div id="load-error" class="load-error" hidden>
+        <p>Could not load the tasks from the server.</p>
+        <button type="button" id="retry-btn">Try again</button>
+      </div>
+
+      <ul id="task-list" class="task-list"></ul>
+      <p id="empty" class="note" hidden>No tasks yet. Add your first task above.</p>
+    </section>
+
+    <!-- The simulated server: settings and a log of every request -->
+    <section class="server" aria-labelledby="server-title">
+      <h2 id="server-title">Simulated server</h2>
+
+      <div class="server-settings">
+        <label for="speed">Server speed</label>
+        <select id="speed">
+          <option value="fast">Fast (0.1 to 0.3 seconds)</option>
+          <option value="normal" selected>Normal (0.4 to 0.9 seconds)</option>
+          <option value="slow">Slow (1.5 to 2.5 seconds)</option>
+        </select>
+
+        <label class="check"><input type="checkbox" id="errors"> Make 30% of the requests fail</label>
+        <button type="button" id="reset-btn" class="small-btn">Reset data</button>
+      </div>
+
+      <ol id="log" class="log" aria-label="Server request log"></ol>
+    </section>
+
+  </main>
+
+  <!-- STEP 2: the simulated server must be loaded before app.js -->
+  <script src="server.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
